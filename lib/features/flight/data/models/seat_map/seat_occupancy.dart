@@ -14,5 +14,8 @@ enum SeatOccupancy {
   ReservedForPnr,
   SoftBlocked,
   Unavailable,
-  Unknown
+  Unknown;
+
+  bool get isBookable =>
+      this == SeatOccupancy.Available || this == SeatOccupancy.Open;
 }

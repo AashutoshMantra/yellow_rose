@@ -25,65 +25,43 @@ class SeatMapWidget extends StatefulWidget {
 
 class _SeatMapWidgetState extends State<SeatMapWidget> {
   List<List<dynamic>> getGridLayoutUi() {
-    late List<List<dynamic>> layout;
-    Set<String> columnSet = {};
-    for (var row in widget.seatRows) {
-      for (var seat in row.airSeats) {
-        columnSet.add(seat.column);
-      }
-    }
-    List<String> sortedColumns = columnSet.toList()..sort();
-    Set<String> aisleColumns = {};
-    for (var row in widget.seatRows) {
-      for (var seat in row.airSeats) {
-        if (seat.seatCharacteristics
+    final seats = widget.seatRows.expand((row) => row.airSeats);
+    final columns = seats.map((seat) => seat.column).toSet().toList()..sort();
+    final aisleColumns = seats
+        .where((seat) =>
+            seat.seatCharacteristics
                 ?.contains(SeatCharacteristics.AISLE_SEAT) ==
-            true) {
-          aisleColumns.add(seat.column);
-        }
+            true)
+        .map((seat) => seat.column)
+        .toSet();
+
+    final header = <String?>[""];
+    for (var i = 0; i < columns.length; i++) {
+      header.add(columns[i]);
+      final isBeforeAisle = i + 1 < columns.length &&
+          aisleColumns.contains(columns[i]) &&
+          aisleColumns.contains(columns[i + 1]);
+      if (isBeforeAisle) {
+        header.add(null);
       }
     }
 
-    var rowsLength = widget.seatRows.length + 1;
-    int columnLength = sortedColumns.length +
-        (aisleColumns.length * 1.0 / 2.0).ceil().toInt() +
-        1;
-    layout = List<List>.generate(
-        rowsLength,
-        (i) => List<dynamic>.generate(columnLength, (index) => null,
-            growable: false),
-        growable: false);
-    layout[0][0] = "";
-    for (int i = 1; i < layout.length; i++) {
-      layout[i][0] = "$i";
-    }
-    for (int i = 1, k = 0; i < layout[0].length; i++) {
-      layout[0][i] = sortedColumns[k];
-      if (aisleColumns.contains(sortedColumns[k]) &&
-          (k + 1 < sortedColumns.length &&
-              aisleColumns.contains(sortedColumns[k + 1]))) {
-        i++;
-      }
-      k++;
-    }
-    for (int i = 1; i < layout.length; i++) {
-      String rowNumber = widget.seatRows[i - 1].row;
-      for (int j = 1; j < layout[0].length; j++) {
-        String? column = layout[0][j];
-        if (column != null) {
-          var seat = widget.seatRows[i - 1].airSeats.firstWhere(
-              (seat) => seat.column == column,
-              orElse: () => AirSeat(
-                  baseFare: 0,
-                  finalTax: 0,
-                  column: column,
-                  seatOccupancy: SeatOccupancy.Blocked));
-          layout[i][j] = SelectedSeat(row: rowNumber, seat: seat);
-        }
-      }
-    }
-    // log(jsonEncode(layout));
-    return layout;
+    return [
+      header,
+      for (final row in widget.seatRows)
+        [
+          row.row,
+          for (final column in header.skip(1))
+            column == null ? null : _seatAt(row, column),
+        ],
+    ];
+  }
+
+  SelectedSeat _seatAt(SeatRow row, String column) {
+    final seat = row.airSeats.firstWhere((seat) => seat.column == column,
+        orElse: () =>
+            AirSeat(column: column, seatOccupancy: SeatOccupancy.Blocked));
+    return SelectedSeat(row: row.row, seat: seat);
   }
 
   late List<List<dynamic>> seatLayout;
@@ -113,11 +91,7 @@ class _SeatMapWidgetState extends State<SeatMapWidget> {
         true) {
       return AppColors.primarySuccessSwatch[400]!;
     }
-    if (seat.seatCharacteristics?.isNotEmpty == true) {
-      return AppColors.primaryGreen;
-    }
-
-    return AppColors.primaryTextSwatch[300]!;
+    return AppColors.primaryGreen;
   }
 
   @override

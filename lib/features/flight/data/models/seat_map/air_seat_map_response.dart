@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:yellow_rose/features/flight/data/models/erro_code_handler.dart';
@@ -12,7 +13,7 @@ class AirSeatMapResponse {
     required this.airSeatRows,
     this.errorDetails,
   }) {
-    airSeatRows.sort((a, b) => int.parse(a.row).compareTo(int.parse(b.row)));
+    airSeatRows.sort((a, b) => compareNatural(a.row, b.row));
   }
 
   AirSeatMapResponse copyWith({

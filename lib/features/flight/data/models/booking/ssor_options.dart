@@ -163,7 +163,8 @@ class SsrOption {
         bundled.hashCode;
   }
 
+  // Seat and SSR baseFare is the full price; finalTax is already inside it.
   double get totalCost {
-    return baseFare + finalTax;
+    return baseFare;
   }
 }

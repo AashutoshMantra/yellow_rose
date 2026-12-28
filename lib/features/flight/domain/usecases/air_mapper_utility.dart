@@ -132,12 +132,15 @@ class AirMapperUtility {
     var selectedSpecialRequests =
         flightBookingLoadedDetails.selectedSpecialRequests;
 
+    var unassignedSeats = selectedSeats
+        .map((flightKey, seats) => MapEntry(flightKey, [...seats]));
+
     var passengerDetailsList = passengerDetails.map((passenger) {
       var seatMeal = List<Segment>.empty(growable: true);
 
       // Handle seat selections
-      if (selectedSeats.isNotEmpty) {
-        for (var action in selectedSeats.entries) {
+      if (!passenger.passengerType.isInfant()) {
+        for (var action in unassignedSeats.entries) {
           var flightDetailsKey = action.key;
           var selectedSeatList = action.value;
           if (selectedSeatList.isNotEmpty) {
@@ -153,7 +156,7 @@ class AirMapperUtility {
               seatUnitKey: selectedSeatList.first.seat.unitKey,
               seatBasePrice: selectedSeatList.first.seat.baseFare,
             ));
-            selectedSeats[flightDetailsKey]!.removeAt(0);
+            selectedSeatList.removeAt(0);
           }
         }
       }

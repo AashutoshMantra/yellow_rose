@@ -28,11 +28,7 @@ enum SeatCharacteristics {
 
   const SeatCharacteristics(this.seatAttrString);
   static List<SeatCharacteristics> blockedSeats() {
-    return [
-      SeatCharacteristics.RESTRICTED_SEAT,
-      SeatCharacteristics.NO_SEAT,
-      SeatCharacteristics.RESTRICTED_RECLINE
-    ];
+    return [SeatCharacteristics.RESTRICTED_SEAT, SeatCharacteristics.NO_SEAT];
   }
 }
 
@@ -75,8 +71,9 @@ class SeatRow {
   factory SeatRow.fromMap(Map<String, dynamic> map) {
     return SeatRow(
       row: map['row'] ?? '',
-      airSeats:
-          List<AirSeat>.from(map['airSeats']?.map((x) => AirSeat.fromMap(x))),
+      airSeats: List<AirSeat>.from(map['airSeats']
+          ?.where((x) => x != null)
+          .map((x) => AirSeat.fromMap(x))),
       airSeatRowCharacteristics: map['airSeatRowCharacteristics'] != null
           ? List<AirSeatRowCharacteristics>.from(
               map['airSeatRowCharacteristics']

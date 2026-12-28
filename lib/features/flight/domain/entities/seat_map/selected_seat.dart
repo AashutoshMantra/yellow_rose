@@ -46,6 +46,6 @@ class SelectedSeat {
   }
 
   double get totalCost {
-    return seat.baseFare + seat.finalTax;
+    return seat.totalCost;
   }
 }

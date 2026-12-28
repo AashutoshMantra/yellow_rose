@@ -156,13 +156,14 @@ class AirSeat {
   }
 
   bool get isRestricted {
-    return (seatCharacteristics == null || seatCharacteristics!.isEmpty) ||
-        seatCharacteristics?.any((characteristics) =>
-                SeatCharacteristics.blockedSeats().contains(characteristics)) ==
-            true;
+    return !seatOccupancy.isBookable ||
+        (seatCharacteristics
+                ?.any(SeatCharacteristics.blockedSeats().contains) ??
+            false);
   }
 
+  // Seat and SSR baseFare is the full price; finalTax is already inside it.
   double get totalCost {
-    return baseFare + finalTax;
+    return baseFare;
   }
 }
