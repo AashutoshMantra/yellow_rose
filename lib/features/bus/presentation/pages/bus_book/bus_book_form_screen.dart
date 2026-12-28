@@ -19,6 +19,7 @@ import 'package:yellow_rose/features/bus/presentation/cubit/bus_book/bus_book_cu
 import 'package:yellow_rose/features/bus/presentation/pages/bus_book/bus_booking_review_screen.dart';
 import 'package:yellow_rose/features/flight/presentation/widgets/bottom_button.dart';
 import 'package:yellow_rose/features/trip/presentation/cubit/trip_cubit.dart';
+import 'package:yellow_rose/features/bus/presentation/widgets/bus_request_id_action.dart';
 
 class BusBookFormScreen extends StatelessWidget {
   final BusSearchResponse busSearchResponse;
@@ -38,6 +39,7 @@ class BusBookFormScreen extends StatelessWidget {
             Scaffold(
               appBar: BaseAppBar(
                 title: 'Bus Booking',
+                actionsCustom: const [BusRequestIdAction()],
                 subTitle:
                     '${busSearchResponse.source} to ${busSearchResponse.destination}',
                 shouldHaveRadius: false,

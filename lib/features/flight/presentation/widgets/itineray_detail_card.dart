@@ -43,11 +43,15 @@ class ItineraryDetailCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                AirlinePill(
-                    airline: "airline",
-                    airlineCode:
-                        airResponseData.flightDetailsList[0].carrierName),
-                const Spacer(),
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: AirlinePill(
+                      airline: "airline",
+                      airlineCode:
+                          airResponseData.flightDetailsList[0].carrierName),
+                  ),
+                ),
                 Text(
                   "₹ ${airResponseData.fare.first.totalCost}",
                   style: TextStyles.bodyXLargeBoldStyle()

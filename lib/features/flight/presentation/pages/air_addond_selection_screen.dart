@@ -16,6 +16,7 @@ import 'package:yellow_rose/features/flight/presentation/widgets/add_ons/meal/tr
 import 'package:yellow_rose/features/flight/presentation/widgets/add_ons/seatMap/seat_map_selection_widget.dart';
 import 'package:yellow_rose/features/flight/presentation/widgets/add_ons/traveller_addons_selection_widget.dart';
 import 'package:yellow_rose/features/flight/presentation/widgets/bottom_button.dart';
+import 'package:yellow_rose/features/trip/presentation/widgets/request_id_action.dart';
 
 class AirAddonSelectionScreen extends StatefulWidget {
   final AirSearch airSearch;
@@ -54,6 +55,7 @@ class _AirAddonSelectionScreenState extends State<AirAddonSelectionScreen>
     return Scaffold(
       appBar: BaseAppBar(
         title: getFlightDetailTitle(widget.airSearch),
+        actionsCustom: [RequestIdAction(requestId: widget.airSearch.requestId)],
         subTitle: getFLightDetailSubtitle(widget.airSearch),
         shouldHaveRadius: false,
       ),

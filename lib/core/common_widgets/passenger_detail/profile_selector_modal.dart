@@ -112,25 +112,27 @@ class _ProfileSelectorModalState extends State<ProfileSelectorModal> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: TextStyles.h6Style().copyWith(
-                  color: AppColors.primary,
-                ),
-              ),
-              if (subtitle != null) ...[
-                SizedBox(height: 4.h),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
                 Text(
-                  subtitle,
-                  style: TextStyles.bodySmallStyle().copyWith(
-                    color: AppColors.primaryTextSwatch[600],
+                  title,
+                  style: TextStyles.h6Style().copyWith(
+                    color: AppColors.primary,
                   ),
                 ),
+                if (subtitle != null) ...[
+                  SizedBox(height: 4.h),
+                  Text(
+                    subtitle,
+                    style: TextStyles.bodySmallStyle().copyWith(
+                      color: AppColors.primaryTextSwatch[600],
+                    ),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
           IconButton(
             onPressed: () => Navigator.pop(context),

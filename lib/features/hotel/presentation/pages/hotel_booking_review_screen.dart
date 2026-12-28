@@ -12,6 +12,7 @@ import 'package:yellow_rose/features/hotel/presentation/pages/hotel_payment_scre
 import 'package:yellow_rose/features/hotel/presentation/widgets/detail/hotel_high_list_section.dart';
 import 'package:yellow_rose/features/hotel/presentation/widgets/detail/hotel_penalty_widget.dart';
 import 'package:yellow_rose/features/hotel/presentation/widgets/detail/mmt_hotel_policy.dart';
+import 'package:yellow_rose/features/hotel/presentation/widgets/book_form/hotel_request_id_action.dart';
 
 class HotelBookingReviewScreen extends StatefulWidget {
   static const routeName = "/hotelBookingReviewScreen";
@@ -39,7 +40,9 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
           children: [
             Scaffold(
               appBar: BaseAppBar(
-                  title: "Booking Review", subTitle: "Review your booking"),
+                  title: "Booking Review",
+                  subTitle: "Review your booking",
+                  actionsCustom: const [HotelRequestIdAction()]),
               bottomNavigationBar: BlocBuilder<HotelBookCubit, HotelBookState>(
                 builder: (context, state) {
                   if (state is HotelBookLoaded) {

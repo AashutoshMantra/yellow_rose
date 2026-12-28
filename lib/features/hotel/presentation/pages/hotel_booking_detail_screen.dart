@@ -16,6 +16,7 @@ import 'package:yellow_rose/features/hotel/data/models/search/hotel_search_reque
 import 'package:yellow_rose/features/hotel/domain/usecases/hotel_mapper_utiity.dart';
 import 'package:yellow_rose/features/home_screen/presentation/widgets/common/order_card_header.dart';
 import 'package:yellow_rose/features/home_screen/presentation/widgets/common/order_fare_summary.dart';
+import 'package:yellow_rose/features/flight/domain/entities/order_status_extensions.dart';
 
 class HotelBookingDetailScreen extends StatelessWidget {
   static const String routeName = '/hotelBookingDetails';
@@ -54,6 +55,7 @@ class HotelBookingDetailScreen extends StatelessWidget {
             children: [
               OrderCardHeader(
                 cartId: orderStatus.uuid,
+                requestId: orderStatus.nonTripRequestUuid,
                 bookingDate: bookingDate,
                 statusText: orderStatus.status?.displayText,
                 statusColor: orderStatus.status?.color,
@@ -464,10 +466,13 @@ class _KeyValueRow extends StatelessWidget {
                 .copyWith(color: AppColors.primaryTextSwatch[500]),
           ),
         ),
-        Text(
-          value,
-          style: TextStyles.bodySmallSemiBoldStyle(),
-          textAlign: TextAlign.right,
+        SizedBox(width: 8.w),
+        Expanded(
+          child: Text(
+            value,
+            style: TextStyles.bodySmallSemiBoldStyle(),
+            textAlign: TextAlign.right,
+          ),
         ),
       ],
     );

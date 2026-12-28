@@ -40,9 +40,13 @@ class FlightDetailCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                AirlinePill(
-                    airline: "airline", airlineCode: sourceFLight.carrierName),
-                const Spacer(),
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: AirlinePill(
+                      airline: "airline", airlineCode: sourceFLight.carrierName),
+                  ),
+                ),
                 Text(
                   "Flight No: ${sourceFLight.carrierName} ${sourceFLight.flightNumber}",
                   style: TextStyles.bodySmallStyle()

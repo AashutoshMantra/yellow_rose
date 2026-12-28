@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:yellow_rose/core/common_widgets/custom_text_form_field.dart';
 import 'package:yellow_rose/core/common_widgets/bottom_sheet_title_widget.dart';
 import 'package:yellow_rose/core/common_widgets/pill_button.dart';
 import 'package:yellow_rose/core/constants/airline_code.dart';
@@ -49,6 +50,25 @@ class FlightResultFilterScreen extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              Text("Flight Number",
+                                  style:
+                                      TextStyles.bodyLargeBoldStyle().copyWith(
+                                    color: AppColors.primaryTextSwatch[500],
+                                  )),
+                              SizedBox(
+                                height: 8.h,
+                              ),
+                              CustomTextFormField(
+                                text: "e.g. 6E 5135",
+                                type: TextInputType.text,
+                                initvalue: state.flightNumber,
+                                onchange: (value) => context
+                                    .read<FlightSearchFilterCubit>()
+                                    .onFlightNumberChange(value ?? ''),
+                              ),
+                              SizedBox(
+                                height: 20.h,
+                              ),
                               Text("Sort",
                                   style:
                                       TextStyles.bodyLargeBoldStyle().copyWith(

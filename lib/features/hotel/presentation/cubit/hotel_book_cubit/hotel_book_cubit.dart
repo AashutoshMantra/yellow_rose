@@ -1,3 +1,4 @@
+import 'package:uuid/uuid.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:yellow_rose/dependncy_injection.dart';
@@ -26,13 +27,16 @@ class HotelBookCubit extends Cubit<HotelBookState> {
       List<PassengerDetailsEntity>? initialPassengerDetails}) async {
     try {
       emit(HotelBookLoading());
-      var createOrderResponse = await _hotelBookUsecase
-          .createHotelOrder(hotel, selectedRoom, hotelSearch, trip: trip);
+      final requestUuid = const Uuid().v4();
+      var createOrderResponse = await _hotelBookUsecase.createHotelOrder(
+          hotel, selectedRoom, hotelSearch,
+          requestUuid: requestUuid, trip: trip);
       emit(HotelBookLoaded(
           hotel: hotel,
           selectedRoom: selectedRoom,
           hotelSearch: hotelSearch,
           hotelBookingResponse: createOrderResponse,
+          requestUuid: requestUuid,
           passengerDetails: initialPassengerDetails));
     } catch (e) {}
   }

@@ -155,10 +155,14 @@ class _AirlineSelectionSheetState extends State<AirlineSelectionSheet> {
                             vertical: 10.h, horizontal: 8.w),
                         child: Row(
                           children: [
-                            AirlinePill(
-                                airline: carrier.name,
-                                airlineCode: carrier.code),
-                            const Spacer(),
+                            Expanded(
+                              child: Align(
+                                alignment: Alignment.centerLeft,
+                                child: AirlinePill(
+                                  airline: carrier.name,
+                                  airlineCode: carrier.code),
+                              ),
+                            ),
                             if (isSelected)
                               Icon(Icons.check_circle,
                                   color: AppColors.primary, size: 20.h)

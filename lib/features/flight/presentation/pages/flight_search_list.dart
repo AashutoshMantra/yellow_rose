@@ -24,6 +24,7 @@ import 'package:yellow_rose/features/flight/presentation/widgets/bottom_button.d
 import 'package:yellow_rose/features/flight/presentation/widgets/flight_search_widget.dart';
 import 'package:yellow_rose/features/flight/presentation/widgets/itineray_detail_card.dart';
 import 'package:yellow_rose/features/trip/presentation/cubit/trip_cubit.dart';
+import 'package:yellow_rose/features/trip/presentation/widgets/request_id_action.dart';
 
 String getFlightDetailTitle(AirSearch airSearch) {
   if (airSearch.sources.length < 3) {
@@ -97,6 +98,7 @@ class FlightSearchListScreen extends StatelessWidget {
               subTitle: getFLightDetailSubtitle(state.airSearch!),
               shouldHaveRadius: false,
               actionsCustom: [
+                RequestIdAction(requestId: state.airSearch?.requestId),
                 Container(
                     margin: EdgeInsets.only(right: 8.w),
                     child: IconButton(
@@ -159,7 +161,9 @@ class FlightSearchListScreen extends StatelessWidget {
         builder: (context, state) {
           if (state is FlightSearchListingLoaded) {
             if (state.airSearchResponse.isEmpty ||
-                state.airSearchResponse.any((test) => test.flights.isEmpty)) {
+                context
+                    .read<FlightSearchListingCubit>()
+                    .hasLegWithoutResults()) {
               return const SizedBox.shrink();
             }
             return SizedBox(

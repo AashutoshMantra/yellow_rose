@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:yellow_rose/core/common_widgets/base_appbar.dart';
 import 'package:yellow_rose/core/common_widgets/button.dart';
 import 'package:yellow_rose/core/common_widgets/loader.dart';
-import 'package:yellow_rose/core/theme/app_colors.dart';
 import 'package:yellow_rose/core/theme/text_styles.dart';
 import 'package:yellow_rose/core/utils/WidgetUtils.dart';
 import 'package:yellow_rose/core/utils/size_config.dart';
 import 'package:yellow_rose/core/utils/order_invoice_downloader.dart';
 import 'package:yellow_rose/features/flight/data/models/booking/order_status/order_status.dart';
 import 'package:yellow_rose/features/flight/presentation/widgets/order/ticket_details/air_ticekt_widget.dart';
+import 'package:yellow_rose/features/flight/domain/entities/order_status_extensions.dart';
+import 'package:yellow_rose/features/home_screen/presentation/widgets/common/order_ids.dart';
 
 class FlightTicketScreen extends StatefulWidget {
   static const String routeName = "/eTicektScreen";
@@ -77,44 +77,7 @@ class _FlightTicketScreenState extends State<FlightTicketScreen> {
               children: [
                 Text("Ticket Details", style: TextStyles.bodyMediumBoldStyle()),
                 SizedBox(height: 6.h),
-                GestureDetector(
-                  onTap: () {
-                    final uuid = widget.orderStatus.uuid;
-                    if (uuid != null && uuid.isNotEmpty) {
-                      Clipboard.setData(ClipboardData(text: uuid));
-                      WidgetUtil.showSnackBar('Cart ID copied!', context,
-                          col: AppColors.primaryGreen);
-                    }
-                  },
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text.rich(
-                        TextSpan(
-                          text: "Cart ID: ",
-                          style: TextStyles.bodySmallMediumStyle().copyWith(
-                              color: AppColors.primaryTextSwatch[600]),
-                          children: [
-                            TextSpan(
-                              text: widget.orderStatus.uuid ?? '',
-                              style: TextStyles.bodySmallBoldStyle(),
-                            ),
-                          ],
-                        ),
-                      ),
-                      if (widget.orderStatus.uuid != null &&
-                          widget.orderStatus.uuid!.isNotEmpty)
-                        Padding(
-                          padding: EdgeInsets.only(left: 4.w),
-                          child: Icon(
-                            Icons.copy,
-                            size: 14.w,
-                            color: AppColors.primaryTextSwatch[600],
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
+                OrderIds(cartId: widget.orderStatus.uuid, requestId: widget.orderStatus.nonTripRequestUuid),
                 SizedBox(height: 12.h),
                 Expanded(
                   child: ListView.separated(

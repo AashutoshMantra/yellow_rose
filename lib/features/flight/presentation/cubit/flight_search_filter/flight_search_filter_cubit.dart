@@ -46,4 +46,8 @@ class FlightSearchFilterCubit extends Cubit<FlightSearchFilterState> {
     }
     emit(state.copyWith(airlines: currentTiming));
   }
+
+  void onFlightNumberChange(String flightNumber) {
+    emit(state.copyWith(flightNumber: flightNumber));
+  }
 }

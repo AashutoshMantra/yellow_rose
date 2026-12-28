@@ -17,5 +17,7 @@ enum SeatOccupancy {
   Unknown;
 
   bool get isBookable =>
-      this == SeatOccupancy.Available || this == SeatOccupancy.Open;
+      this == SeatOccupancy.Available ||
+      this == SeatOccupancy.Open ||
+      this == SeatOccupancy.HeldForThisSession;
 }

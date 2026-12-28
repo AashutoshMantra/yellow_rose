@@ -12,6 +12,7 @@ import 'package:yellow_rose/features/bus/presentation/pages/bus_ticket_detail_sc
 import 'package:yellow_rose/features/flight/data/models/booking/order_status/order_status.dart';
 import 'package:yellow_rose/features/home_screen/presentation/widgets/common/order_card_header.dart';
 import 'package:yellow_rose/features/home_screen/presentation/widgets/common/order_fare_summary.dart';
+import 'package:yellow_rose/features/flight/domain/entities/order_status_extensions.dart';
 
 class BusOrderDetailCard extends StatelessWidget {
   final OrderStatus orderStatus;
@@ -63,6 +64,7 @@ class BusOrderDetailCard extends StatelessWidget {
         children: [
           OrderCardHeader(
             cartId: orderStatus.uuid,
+            requestId: orderStatus.nonTripRequestUuid,
             bookingDate: bookingDate,
             statusText: orderStatus.status?.displayText,
             statusColor: orderStatus.status?.color,

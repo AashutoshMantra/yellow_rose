@@ -16,6 +16,7 @@ import 'package:yellow_rose/features/flight/presentation/widgets/bottom_button.d
 import 'package:yellow_rose/features/bus/presentation/pages/bus_boarding_dropping/bus_boarding_dropping_screen.dart';
 import 'package:yellow_rose/features/trip/data/models/trip_create_request.dart';
 import 'package:yellow_rose/features/trip/presentation/cubit/trip_cubit.dart';
+import 'package:yellow_rose/features/trip/presentation/widgets/request_id_action.dart';
 
 String getBusDetailTitle(BusSearchResponse busSearchResponse) {
   return "${busSearchResponse.source ?? ''} → ${busSearchResponse.destination ?? ''}";
@@ -83,6 +84,7 @@ class _BusDetailScreenContentState extends State<_BusDetailScreenContent> {
     return Scaffold(
       appBar: BaseAppBar(
         title: "Select Seats",
+        actionsCustom: [RequestIdAction(requestId: widget.busSearch.requestId)],
         subTitle: "",
         shouldHaveRadius: false,
         height: 35.h,

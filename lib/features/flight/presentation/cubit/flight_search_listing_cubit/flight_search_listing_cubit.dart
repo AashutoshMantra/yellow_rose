@@ -151,9 +151,28 @@ class FlightSearchListingCubit extends Cubit<FlightSearchListingState> {
     }
   }
 
-  List<AirResponseData> getFilteredData() {
+  bool _matchesFlightNumber(AirResponseData flight, String flightNumber) {
+    String normalise(String value) =>
+        value.replaceAll(RegExp(r'[^A-Za-z0-9]'), '').toUpperCase();
+
+    final query = normalise(flightNumber);
+    return query.isEmpty ||
+        flight.flightDetailsList.any((segment) =>
+            normalise('${segment.carrierName}${segment.flightNumber}')
+                .contains(query));
+  }
+
+  bool hasLegWithoutResults() {
+    final current = state;
+    return current is FlightSearchListingLoaded &&
+        List.generate(current.airSearchResponse.length, getFilteredData)
+            .any((flights) => flights.isEmpty);
+  }
+
+  List<AirResponseData> getFilteredData([int? legIndex]) {
     if (state is FlightSearchListingLoaded) {
-      int currentIdx = (state as FlightSearchListingLoaded).currentIndex;
+      int currentIdx =
+          legIndex ?? (state as FlightSearchListingLoaded).currentIndex;
       var flights = (state as FlightSearchListingLoaded)
           .airSearchResponse[currentIdx]
           .flights;
@@ -169,6 +188,10 @@ class FlightSearchListingCubit extends Cubit<FlightSearchListingState> {
           if (airlineCodes.intersection(criteria.airlines.toSet()).isEmpty) {
             return false;
           }
+        }
+
+        if (!_matchesFlightNumber(flight, criteria.flightNumber)) {
+          return false;
         }
 
         // Departure Time Filter

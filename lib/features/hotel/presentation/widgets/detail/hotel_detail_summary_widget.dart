@@ -55,7 +55,8 @@ class HotelDetailSummaryWidget extends StatelessWidget {
             SizedBox(height: 5.h),
             // if (hotelDetailResponse.hotel?.checkIn != null &&
             //     hotelDetailResponse.hotel?.checkOut != null)
-            Row(
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text("Check-in: ${hotelDetailResponse.hotel?.checkIn}"),
                 Container(

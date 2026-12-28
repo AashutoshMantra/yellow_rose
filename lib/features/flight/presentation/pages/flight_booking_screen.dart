@@ -24,6 +24,7 @@ import 'package:yellow_rose/features/flight/presentation/widgets/dasshed_arrow_l
 import 'package:yellow_rose/features/flight/presentation/widgets/itineray_detail_card.dart';
 import 'package:yellow_rose/core/common_widgets/passenger_detail/traveller_details_widget.dart';
 import 'package:yellow_rose/features/trip/presentation/cubit/trip_cubit.dart';
+import 'package:yellow_rose/features/trip/presentation/widgets/request_id_action.dart';
 
 class FlightBookingScreen extends StatelessWidget {
   final AirSearch airSearch;
@@ -35,6 +36,7 @@ class FlightBookingScreen extends StatelessWidget {
     return Scaffold(
       appBar: BaseAppBar(
         title: getFlightDetailTitle(airSearch),
+        actionsCustom: [RequestIdAction(requestId: airSearch.requestId)],
         subTitle: getFLightDetailSubtitle(airSearch),
         shouldHaveRadius: false,
       ),
@@ -263,48 +265,50 @@ class ItineraryDetail extends StatelessWidget {
           SizedBox(
             width: 26.w,
           ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "${titlePrefix ?? ""}${airResponseData.flightDetailsList.first.fromAirport} - ${airResponseData.flightDetailsList.last.toAirport}",
-              style: TextStyles.bodyMediumBoldStyle().copyWith(
-                  color: !isLight ? Colors.white : AppColors.primaryText),
-            ),
-            SizedBox(
-              height: 2.h,
-            ),
-            DefaultTextStyle(
-              style: TextStyles.bodySmallMediumStyle().copyWith(
-                  color: !isLight
-                      ? Colors.white
-                      : AppColors.primaryTextSwatch[600]),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Wrap(
-                    children: [
-                      Text(CustomDateUtils.dayDateMonthFormat(airResponseData
-                          .flightDetailsList.first.schDepartureTime)),
-                      const Text(" | "),
-                      Text(
-                          "${CustomDateUtils.timeIn24(airResponseData.flightDetailsList.first.schDepartureTime)} - ${CustomDateUtils.timeIn24(airResponseData.flightDetailsList.last.schArrivalTime)}"),
-                      const Text(" | "),
-                      Text(CustomDateUtils.durationToString(
-                          airResponseData.travelDuration ?? 0)),
-                      const Text(" | "),
-                      Text(getStopText(airResponseData)),
-                    ],
-                  ),
-                  SizedBox(
-                    height: 2.h,
-                  ),
-                  Text("${airSearch.searchClass!.text} > $fareType")
-                ],
+        Flexible(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "${titlePrefix ?? ""}${airResponseData.flightDetailsList.first.fromAirport} - ${airResponseData.flightDetailsList.last.toAirport}",
+                style: TextStyles.bodyMediumBoldStyle().copyWith(
+                    color: !isLight ? Colors.white : AppColors.primaryText),
               ),
-            )
-          ],
-        )
+              SizedBox(
+                height: 2.h,
+              ),
+              DefaultTextStyle(
+                style: TextStyles.bodySmallMediumStyle().copyWith(
+                    color: !isLight
+                        ? Colors.white
+                        : AppColors.primaryTextSwatch[600]),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(
+                      children: [
+                        Text(CustomDateUtils.dayDateMonthFormat(airResponseData
+                            .flightDetailsList.first.schDepartureTime)),
+                        const Text(" | "),
+                        Text(
+                            "${CustomDateUtils.timeIn24(airResponseData.flightDetailsList.first.schDepartureTime)} - ${CustomDateUtils.timeIn24(airResponseData.flightDetailsList.last.schArrivalTime)}"),
+                        const Text(" | "),
+                        Text(CustomDateUtils.durationToString(
+                            airResponseData.travelDuration ?? 0)),
+                        const Text(" | "),
+                        Text(getStopText(airResponseData)),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 2.h,
+                    ),
+                    Text("${airSearch.searchClass!.text} > $fareType")
+                  ],
+                ),
+              )
+            ],
+          ),
+        ),
       ],
     ));
   }

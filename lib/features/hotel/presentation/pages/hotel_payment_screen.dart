@@ -25,6 +25,7 @@ import 'package:yellow_rose/features/hotel/presentation/cubit/hotel_book_cubit/h
 import 'package:yellow_rose/features/hotel/domain/usecases/hotel_book_use_case.dart';
 import 'package:yellow_rose/features/trip/presentation/cubit/trip_cubit.dart';
 import 'package:yellow_rose/features/trip/presentation/widgets/trip_detail/trip_approver_selection_sheet.dart';
+import 'package:yellow_rose/features/hotel/presentation/widgets/book_form/hotel_request_id_action.dart';
 // ...existing imports...
 
 class HotelPaymentScreen extends StatefulWidget {
@@ -158,6 +159,7 @@ class _HotelPaymentScreenState extends State<HotelPaymentScreen> {
     return Scaffold(
       appBar: BaseAppBar(
         title: "Payment",
+        actionsCustom: const [HotelRequestIdAction()],
         subTitle: "",
         shouldHaveRadius: false,
       ),

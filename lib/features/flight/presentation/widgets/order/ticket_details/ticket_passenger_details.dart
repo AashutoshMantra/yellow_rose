@@ -5,6 +5,7 @@ import 'package:yellow_rose/core/theme/text_styles.dart';
 import 'package:yellow_rose/core/utils/extensions.dart';
 import 'package:yellow_rose/core/utils/size_config.dart';
 import 'package:yellow_rose/features/flight/data/models/booking/order/order_passenger_details.dart';
+import 'package:yellow_rose/core/common_widgets/two_column_layout.dart';
 
 String CANCELLED_PASSENGER_PNR_STATUS = "HX";
 
@@ -73,11 +74,7 @@ class AirTicketPassengerDetails extends StatelessWidget {
             ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.0.w, vertical: 8.h),
-              child: GridView(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2, childAspectRatio: 2),
-                physics: const NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
+              child: TwoColumnLayout(
                 children: [
                   getTitleSubtitle("Name",
                       "${passengersDetails.title ?? ''} ${passengersDetails.firstName ?? ""} ${passengersDetails.lastName ?? ""}"),

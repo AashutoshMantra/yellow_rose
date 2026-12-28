@@ -30,6 +30,7 @@ import 'package:yellow_rose/features/flight/presentation/pages/order_status_scre
 import 'package:yellow_rose/features/flight/presentation/widgets/order/payment_method_list.dart';
 import 'package:yellow_rose/features/trip/presentation/cubit/trip_cubit.dart';
 import 'package:yellow_rose/features/trip/presentation/widgets/trip_detail/trip_approver_selection_sheet.dart';
+import 'package:yellow_rose/features/bus/presentation/widgets/bus_request_id_action.dart';
 
 class BusBookingReviewScreen extends StatefulWidget {
   static const routeName = "/busBookingReviewScreen";
@@ -185,6 +186,7 @@ class _BusBookingReviewScreenState extends State<BusBookingReviewScreen> {
             Scaffold(
               appBar: BaseAppBar(
                 title: "Bus Booking Review",
+                actionsCustom: const [BusRequestIdAction()],
                 subTitle: "Review and confirm your booking",
                 shouldHaveRadius: false,
               ),

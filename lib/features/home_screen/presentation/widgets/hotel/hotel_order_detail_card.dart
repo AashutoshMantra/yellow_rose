@@ -10,6 +10,7 @@ import 'package:yellow_rose/features/hotel/presentation/pages/hotel_booking_deta
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:yellow_rose/features/home_screen/presentation/widgets/common/order_card_header.dart';
 import 'package:yellow_rose/features/home_screen/presentation/widgets/common/order_fare_summary.dart';
+import 'package:yellow_rose/features/flight/domain/entities/order_status_extensions.dart';
 
 String formatBookingDate(DateTime? d) {
   if (d == null) return '-';
@@ -87,6 +88,7 @@ class HotelOrderDetailCard extends StatelessWidget {
         children: [
           OrderCardHeader(
             cartId: orderStatus.uuid,
+            requestId: orderStatus.nonTripRequestUuid,
             bookingDate: bookingDate,
             statusText: orderStatus.status?.displayText,
             statusColor: orderStatus.status?.color,

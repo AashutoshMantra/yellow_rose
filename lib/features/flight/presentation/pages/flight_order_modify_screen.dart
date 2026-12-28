@@ -127,28 +127,29 @@ class FlightOrderModifyScreen extends StatelessWidget {
                                           padding: const EdgeInsets.all(8.0),
                                           child: Row(
                                             children: [
-                                              Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    "Name (${filteredPassengers[idx].passengerType?.description})",
-                                                    style: TextStyles
-                                                            .bodySmallSemiBoldStyle()
-                                                        .copyWith(
-                                                            color: AppColors
-                                                                    .primaryTextSwatch[
-                                                                500]),
-                                                  ),
-                                                  SizedBox(height: 4.h),
-                                                  Text(
-                                                    "${filteredPassengers[idx].firstName} ${filteredPassengers[idx].lastName}",
-                                                    style: TextStyles
-                                                        .bodyMediumBoldStyle(),
-                                                  ),
-                                                ],
+                                              Expanded(
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      "Name (${filteredPassengers[idx].passengerType?.description})",
+                                                      style: TextStyles
+                                                              .bodySmallSemiBoldStyle()
+                                                          .copyWith(
+                                                              color: AppColors
+                                                                      .primaryTextSwatch[
+                                                                  500]),
+                                                    ),
+                                                    SizedBox(height: 4.h),
+                                                    Text(
+                                                      "${filteredPassengers[idx].firstName} ${filteredPassengers[idx].lastName}",
+                                                      style: TextStyles
+                                                          .bodyMediumBoldStyle(),
+                                                    ),
+                                                  ],
+                                                ),
                                               ),
-                                              const Spacer(),
                                               Checkbox(
                                                   value: state.selectedPassenger
                                                       .contains(

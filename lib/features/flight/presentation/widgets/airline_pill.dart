@@ -16,6 +16,7 @@ class AirlinePill extends StatelessWidget {
   Widget build(BuildContext context) {
     return Pill(
         child: Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         CachedNetworkImage(
           imageUrl:
@@ -32,11 +33,13 @@ class AirlinePill extends StatelessWidget {
         SizedBox(
           width: 6.w,
         ),
-        Text(
-          carrierCodeNameMap[airlineCode] ?? airline,
-          style: TextStyles.bodySmallMediumStyle()
-              .copyWith(color: AppColors.primaryTextSwatch[700]),
-        )
+        Flexible(
+          child: Text(
+            carrierCodeNameMap[airlineCode] ?? airline,
+            style: TextStyles.bodySmallMediumStyle()
+                .copyWith(color: AppColors.primaryTextSwatch[700]),
+          ),
+        ),
       ],
     ));
   }

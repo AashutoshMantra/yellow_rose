@@ -18,6 +18,7 @@ class HotelBookLoaded extends HotelBookState {
   final List<PassengerDetailsEntity> passengerDetails;
   final BillingEntity? billingEntity;
   final CreateOrderResponse hotelBookingResponse;
+  final String requestUuid;
   final SpecialRequest? specialRequest;
   final UpdateOrderDetailResponse? updateOrderDetailResponse;
   HotelBookLoaded({
@@ -29,6 +30,7 @@ class HotelBookLoaded extends HotelBookState {
     this.updateOrderDetailResponse,
     this.billingEntity,
     required this.hotelBookingResponse,
+    required this.requestUuid,
   }) : passengerDetails = passengerDetails ?? [];
 
   HotelBookLoaded copyWith(
@@ -47,6 +49,7 @@ class HotelBookLoaded extends HotelBookState {
         passengerDetails: passengerDetails ?? this.passengerDetails,
         billingEntity: billingEntity ?? this.billingEntity,
         hotelBookingResponse: hotelBookingResponse ?? this.hotelBookingResponse,
+        requestUuid: requestUuid,
         specialRequest: specialRequest ?? this.specialRequest,
         updateOrderDetailResponse:
             updateOrderDetailResponse ?? this.updateOrderDetailResponse);
@@ -59,6 +62,7 @@ class HotelBookLoaded extends HotelBookState {
         passengerDetails,
         billingEntity,
         hotelBookingResponse,
+        requestUuid,
         specialRequest,
         updateOrderDetailResponse
       ];

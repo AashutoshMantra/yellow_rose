@@ -20,7 +20,8 @@ abstract class HotelBookUseCase {
   Future<HotelDetailResponse> getHotelDetails(
       HotelSearch hotelSearch, HotelSearchResponse hotelSearchResponse);
   Future<CreateOrderResponse> createHotelOrder(HotelDetailResponse hotel,
-      HotelRoom selectedRoom, HotelSearch hotelSearch,{TripResponse? trip});
+      HotelRoom selectedRoom, HotelSearch hotelSearch,
+      {required String requestUuid, TripResponse? trip});
   Future<UpdateOrderDetailResponse> updateHotelOrder(
       String orderId, HotelOrderRequest hotelOrderRequest);
   Future<HotelBookingResponse> bookHotel(String orderId);
@@ -50,9 +51,11 @@ class HotelBookUseCaseImpl implements HotelBookUseCase {
 
   @override
   Future<CreateOrderResponse> createHotelOrder(HotelDetailResponse hotel,
-      HotelRoom selectedRoom, HotelSearch hotelSearch,{TripResponse? trip}) async {
+      HotelRoom selectedRoom, HotelSearch hotelSearch,
+      {required String requestUuid, TripResponse? trip}) async {
     var orderRequest = HotelMapperUtiity.createHotelOrderRequest(
-        hotel, selectedRoom, hotelSearch,trip: trip);
+        hotel, selectedRoom, hotelSearch,
+        requestUuid: requestUuid, trip: trip);
     var response = await _hotelRepository.createHotelOrder(orderRequest);
     var repriceResponse = await udpateHotelPriceDetail(response.orderNumber);
     return response;

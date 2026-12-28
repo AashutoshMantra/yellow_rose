@@ -117,10 +117,14 @@ class AirTicektFlightDetails extends StatelessWidget {
         children: [
           Row(
             children: [
-              AirlinePill(
-                  airline: "airline",
-                  airlineCode: sourceFLight?.carrierName ?? ''),
-              const Spacer(),
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: AirlinePill(
+                    airline: "airline",
+                    airlineCode: sourceFLight?.carrierName ?? ''),
+                ),
+              ),
               Pill(
                 backgroundColor: orderStatus?.status?.color,
                 child: Text(
@@ -152,32 +156,36 @@ class AirTicektFlightDetails extends StatelessWidget {
             ],
           ),
           SizedBox(height: 8.h),
-          Row(
-            children: [
-              Text(
-                CustomDateUtils.givenFormat(
-                    sourceFLight.schDepartureTime ?? DateTime.now(),
-                    "HH:mm, dd MMM yyyy"),
-                style: TextStyles.bodySmallMediumStyle().copyWith(
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  CustomDateUtils.givenFormat(
+                      sourceFLight.schDepartureTime ?? DateTime.now(),
+                      "HH:mm, dd MMM yyyy"),
+                  style: TextStyles.bodySmallMediumStyle().copyWith(
+                    color: AppColors.primaryTextSwatch[600],
+                  ),
+                ),
+                SizedBox(width: 8.w),
+                Icon(
+                  Icons.arrow_right_alt,
+                  size: 16.h,
                   color: AppColors.primaryTextSwatch[600],
                 ),
-              ),
-              SizedBox(width: 8.w),
-              Icon(
-                Icons.arrow_right_alt,
-                size: 16.h,
-                color: AppColors.primaryTextSwatch[600],
-              ),
-              SizedBox(width: 8.w),
-              Text(
-                CustomDateUtils.givenFormat(
-                    destinationFLight.schArrivalTime ?? DateTime.now(),
-                    "HH:mm, dd MMM yyyy"),
-                style: TextStyles.bodySmallMediumStyle().copyWith(
-                  color: AppColors.primaryTextSwatch[600],
+                SizedBox(width: 8.w),
+                Text(
+                  CustomDateUtils.givenFormat(
+                      destinationFLight.schArrivalTime ?? DateTime.now(),
+                      "HH:mm, dd MMM yyyy"),
+                  style: TextStyles.bodySmallMediumStyle().copyWith(
+                    color: AppColors.primaryTextSwatch[600],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           if (orderStatus != null) SizedBox(height: 8.h),
           if (orderStatus != null)

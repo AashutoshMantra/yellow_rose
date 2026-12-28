@@ -26,6 +26,7 @@ import 'package:yellow_rose/features/flight/presentation/pages/order_status_scre
 import 'package:yellow_rose/features/flight/presentation/widgets/order/payment_method_list.dart';
 import 'package:yellow_rose/features/trip/presentation/cubit/trip_cubit.dart';
 import 'package:yellow_rose/features/trip/presentation/widgets/trip_detail/trip_approver_selection_sheet.dart';
+import 'package:yellow_rose/features/trip/presentation/widgets/request_id_action.dart';
 
 class BookingDetailedScreen extends StatefulWidget {
   static const String routeName = "/bookingDetailedScreen";
@@ -758,6 +759,9 @@ class _BookingDetailedScreenState extends State<BookingDetailedScreen> {
     return Scaffold(
       appBar: BaseAppBar(
         title: "Payment",
+        actionsCustom: [
+          RequestIdAction(requestId: widget.bookingData.airSearch.requestId)
+        ],
         subTitle: "",
         shouldHaveRadius: false,
       ),

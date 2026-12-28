@@ -23,6 +23,7 @@ import 'package:yellow_rose/features/hotel/presentation/pages/hotel_booking_revi
 import 'package:yellow_rose/features/hotel/presentation/pages/hotel_search_list_scree.dart';
 import 'package:yellow_rose/features/hotel/presentation/widgets/book_form/hotel_special_request.dart';
 import 'package:yellow_rose/features/trip/presentation/cubit/trip_cubit.dart';
+import 'package:yellow_rose/features/hotel/presentation/widgets/book_form/hotel_request_id_action.dart';
 
 class HotelBookFormScreen extends StatelessWidget {
   final HotelSearch hotelSearch;
@@ -44,6 +45,7 @@ class HotelBookFormScreen extends StatelessWidget {
               Scaffold(
                 appBar: BaseAppBar(
                   title: hotelDetailResponse.hotel?.name ?? '',
+                  actionsCustom: const [HotelRequestIdAction()],
                   subTitle: getTravellerDetailsAndDate(hotelSearch),
                   shouldHaveRadius: false,
                 ),

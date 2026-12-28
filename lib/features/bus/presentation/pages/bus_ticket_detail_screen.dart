@@ -16,6 +16,8 @@ import 'package:yellow_rose/features/bus/presentation/widgets/bus_section_card.d
 import 'package:yellow_rose/features/flight/data/models/booking/order_status/order_status.dart';
 import 'package:yellow_rose/features/home_screen/presentation/widgets/common/order_card_header.dart';
 import 'package:yellow_rose/features/home_screen/presentation/widgets/common/order_fare_summary.dart';
+import 'package:yellow_rose/features/flight/domain/entities/order_status_extensions.dart';
+import 'package:yellow_rose/core/common_widgets/two_column_layout.dart';
 
 class BusTicketDetailScreen extends StatelessWidget {
   static const String routeName = '/busTicketDetails';
@@ -49,6 +51,7 @@ class BusTicketDetailScreen extends StatelessWidget {
             children: [
               OrderCardHeader(
                 cartId: orderStatus.uuid,
+                requestId: orderStatus.nonTripRequestUuid,
                 bookingDate: bookingDate,
                 statusText: orderStatus.status?.displayText,
                 statusColor: orderStatus.status?.color,
@@ -350,11 +353,7 @@ class _PassengerCard extends StatelessWidget {
             ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.0.w, vertical: 8.h),
-              child: GridView(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2, childAspectRatio: 2),
-                physics: const NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
+              child: TwoColumnLayout(
                 children: [
                   _getTitleSubtitle("Name", _passengerName()),
                   if ((passenger.seatNumber ?? '').isNotEmpty)

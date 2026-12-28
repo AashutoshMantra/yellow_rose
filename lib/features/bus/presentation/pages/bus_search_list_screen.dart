@@ -17,6 +17,7 @@ import 'package:yellow_rose/features/bus/presentation/pages/bus_search_filter_sc
 import 'package:yellow_rose/features/bus/presentation/widgets/bus_search_result_card.dart';
 import 'package:yellow_rose/features/bus/presentation/widgets/bus_search_widget.dart';
 import 'package:yellow_rose/features/bus/presentation/pages/bus_detail/bus_detail_screen.dart';
+import 'package:yellow_rose/features/trip/presentation/widgets/request_id_action.dart';
 
 String getBusDetailTitle(BusSearch busSearch) {
   return "${busSearch.source?.cityName} → ${busSearch.destination?.cityName}";
@@ -55,6 +56,7 @@ class BusSearchListScreen extends StatelessWidget {
                   isSearching ? null : () => onAppBarClick(context),
               shouldHaveRadius: false,
               actionsCustom: [
+                RequestIdAction(requestId: state.busSearch?.requestId),
                 Container(
                   margin: EdgeInsets.only(right: 8.w),
                   child: IconButton(

@@ -1,5 +1,4 @@
 import 'package:collection/collection.dart';
-import 'package:uuid/uuid.dart';
 import 'package:uuid/v4.dart';
 import 'package:yellow_rose/core/nullable.dart';
 import 'package:yellow_rose/core/utils/extensions.dart';
@@ -75,17 +74,17 @@ class HotelMapperUtiity {
 
   static HotelOrderRequest createHotelOrderRequest(HotelDetailResponse hotel,
       HotelRoom selectedRoom, HotelSearch hotelSearch,
-      {TripResponse? trip}) {
+      {required String requestUuid,
+      TripResponse? trip}) {
     var hotelSearchMapped = mapToHotelSearchRequest(hotelSearch);
     var selectedHotelOrder = hotel;
     var mmtRoomSelected = getSelectedHotelRoomMmt(hotel, selectedRoom);
     var expediaRoomSelected = getSelectedHotelRoomExpedia(hotel, selectedRoom);
     var hummingbirdRoomSelected =
         getSelectedHotelRoomHummingbird(hotel, selectedRoom);
-    var randomUid = const Uuid().v4();
     selectedHotelOrder = selectedHotelOrder.copyWith(
-        expediaSessionId: expediaRoomSelected != null ? randomUid : null,
-        mmtRequestId: mmtRoomSelected != null ? randomUid : null,
+        expediaSessionId: expediaRoomSelected != null ? requestUuid : null,
+        mmtRequestId: mmtRoomSelected != null ? requestUuid : null,
         hotel: hotel.hotel?.copyWith(
             mmtRooms: mmtRoomSelected != null ? [mmtRoomSelected] : null,
             expediaRooms:
@@ -95,7 +94,7 @@ class HotelMapperUtiity {
                     hotelSearch.roomCount ?? 1, hummingbirdRoomSelected)
                 : null)));
     return HotelOrderRequest(
-        requestUuid: randomUid,
+        requestUuid: requestUuid,
         userBookingContext: hotelSearch.userBookingContext,
         source: selectedRoom.hotelSourceEnum.name,
         hotelRequest: hotelSearchMapped,

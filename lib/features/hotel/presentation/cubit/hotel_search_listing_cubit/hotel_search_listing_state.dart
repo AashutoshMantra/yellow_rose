@@ -20,22 +20,34 @@ final class HotelSearchListingLoading extends HotelSearchListingState {
 
 final class HotelSearchListingLoaded extends HotelSearchListingState {
   final HotelResponseList hotelSearchResponse;
+  final String hotelName;
   const HotelSearchListingLoaded({
     required super.hotelSearch,
     required this.hotelSearchResponse,
+    this.hotelName = '',
   });
+
+  List<HotelSearchResponse> get filteredHotels {
+    final query = hotelName.trim().toLowerCase();
+    return hotelSearchResponse.hotels
+        .where((hotel) => (hotel.name ?? '').toLowerCase().contains(query))
+        .toList();
+  }
+
   HotelSearchListingLoaded copyWith({
     HotelResponseList? hotelSearchResponse,
     HotelSearch? hotelSearch,
+    String? hotelName,
   }) {
     return HotelSearchListingLoaded(
       hotelSearch: hotelSearch ?? this.hotelSearch,
       hotelSearchResponse: hotelSearchResponse ?? this.hotelSearchResponse,
+      hotelName: hotelName ?? this.hotelName,
     );
   }
 
   @override
-  List<Object?> get props => [hotelSearchResponse, hotelSearch];
+  List<Object?> get props => [hotelSearchResponse, hotelSearch, hotelName];
 }
 
 final class HotelSearchListinError extends HotelSearchListingState {

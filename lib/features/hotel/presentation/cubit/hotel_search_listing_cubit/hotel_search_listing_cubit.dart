@@ -31,4 +31,10 @@ class HotelSearchListingCubit extends Cubit<HotelSearchListingState> {
       emit(HotelSearchListinError(e.toString(), hotelSearch: hotelSearch));
     }
   }
+
+  void onHotelNameChange(String hotelName) {
+    if (state is HotelSearchListingLoaded) {
+      emit((state as HotelSearchListingLoaded).copyWith(hotelName: hotelName));
+    }
+  }
 }

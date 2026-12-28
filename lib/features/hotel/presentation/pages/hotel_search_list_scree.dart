@@ -12,6 +12,7 @@ import 'package:yellow_rose/features/hotel/presentation/cubit/hotel_search_listi
 import 'package:yellow_rose/features/hotel/presentation/pages/hotel_detail_screen.dart';
 import 'package:yellow_rose/features/hotel/presentation/widgets/search/hotel_search_detail_widget.dart';
 import 'package:yellow_rose/features/hotel/presentation/widgets/search/hotel_search_widget.dart';
+import 'package:yellow_rose/features/hotel/presentation/widgets/search/hotel_name_search_field.dart';
 
 String getTravellerDetailsAndDate(HotelSearch hotelSearch) {
   String checkInDate =
@@ -84,12 +85,7 @@ class HotelSearchListScreen extends StatelessWidget {
           builder: (context, state) {
             if (state is HotelSearchListingLoaded) {
               if (state.hotelSearchResponse.hotels.isEmpty) {
-                return Center(
-                  child: Text(
-                    "No Hotel Found",
-                    style: TextStyles.bodyLargeBoldStyle(),
-                  ),
-                );
+                return const _NoHotelFound();
               }
               return Stack(
                 children: [
@@ -107,33 +103,20 @@ class HotelSearchListScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  ListView.builder(
-                    itemCount: state.hotelSearchResponse.hotels.length,
-                    itemBuilder: (context, index) {
-                      final hotel = state.hotelSearchResponse.hotels[index];
-                      return ClipRRect(
-                        borderRadius: BorderRadius.circular(10.h),
-                        child: Container(
-                          margin: EdgeInsets.symmetric(
-                              horizontal: 16.w, vertical: 8.h),
-                          child: GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () {
-                              Navigator.of(context).pushNamed(
-                                HotelDetailScreen.routeName,
-                                arguments: {
-                                  "hotelSearch": state.hotelSearch,
-                                  "hotelSearchResponse": hotel,
-                                },
-                              );
-                            },
-                            child: HotelSearchDetailWidget(
-                              hotelSearchResponse: hotel,
-                            ),
-                          ),
+                  Column(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: HotelNameSearchField(
+                          onChange: context
+                              .read<HotelSearchListingCubit>()
+                              .onHotelNameChange,
                         ),
-                      );
-                    },
+                      ),
+                      Expanded(
+                        child: _HotelResultList(state: state),
+                      ),
+                    ],
                   ),
                 ],
               );
@@ -141,6 +124,62 @@ class HotelSearchListScreen extends StatelessWidget {
             return const Loader();
           },
         ),
+      ),
+    );
+  }
+}
+
+class _HotelResultList extends StatelessWidget {
+  final HotelSearchListingLoaded state;
+
+  const _HotelResultList({required this.state});
+
+  @override
+  Widget build(BuildContext context) {
+    final hotels = state.filteredHotels;
+    if (hotels.isEmpty) {
+      return const _NoHotelFound();
+    }
+    return ListView.builder(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      itemCount: hotels.length,
+      itemBuilder: (context, index) {
+        final hotel = hotels[index];
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(10.h),
+          child: Container(
+            margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                Navigator.of(context).pushNamed(
+                  HotelDetailScreen.routeName,
+                  arguments: {
+                    "hotelSearch": state.hotelSearch,
+                    "hotelSearchResponse": hotel,
+                  },
+                );
+              },
+              child: HotelSearchDetailWidget(
+                hotelSearchResponse: hotel,
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _NoHotelFound extends StatelessWidget {
+  const _NoHotelFound();
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Text(
+        "No Hotel Found",
+        style: TextStyles.bodyLargeBoldStyle(),
       ),
     );
   }

@@ -1017,6 +1017,8 @@ Durations 200 - 400 ms with `Curves.easeInOut` (`PageController.animateToPage`, 
 | `GstInfoCard` (`gst_info_card.dart`) | `billingEntity*`, `initiallyExpanded`, `title`, `collapsedMessage` | Billing / GST summary |
 | `CustomImageIcon` (`ImageIcon.dart`) | `image*`, `size`, `radius`, `color`, `backgroundColor` | Circular asset icon |
 | `FullScreenImageCarousel` (`image_carousel.dart`) | `FullScreenImageCarousel.show(context, imageUrls:, initialIndex:)` | Full-screen gallery |
+| `CopyableId` (`copyable_id.dart`) | `label*`, `value*`, `isValueHidden`, `isIconOnly`, `padding` | Tap-to-copy Cart ID / Request ID, ticks when copied |
+| `TwoColumnLayout` (`two_column_layout.dart`) | `children*` | Label/value pairs in two columns that grow with text |
 | `Loader` (`loader.dart`) | `color` (default `Colors.black26`) | All loading states |
 | `FlexSwitch` (`flex_switch.dart`) | `isRow*`, `children*`, alignment params | Row / Column toggle |
 | `SelectedUserTags` (`selected_user_tags.dart`) | `selectedUsers*`, `onRemove*` | Chips for chosen profiles |
@@ -1079,6 +1081,7 @@ Durations 200 - 400 ms with `Curves.easeInOut` (`PageController.animateToPage`, 
 | Widget (owner path under `features/`) | Use |
 |---|---|
 | `ShowRecentSearchesWidget` (`home_screen/presentation/widgets/recent/show_recent_searches_widget.dart`; params `supportedService`, `onClick`) | Recent searches on every search screen |
+| `RequestIdAction` (`trip/presentation/widgets/request_id_action.dart`; `requestId`) | App bar button that copies the request ID on non-trip booking screens |
 | `FlightPaymentMethodListWidget` (`flight/presentation/widgets/order/payment_method_list.dart`) | Payment-method sheet for flight, hotel and bus |
 | `OrderStatusScreen`, `OrderStatusEnum` (`flight/presentation/pages/order_status_screen.dart`) | Booking result screen |
 | `DasshedArrowLine` (`flight/presentation/widgets/dasshed_arrow_line.dart`) | Dashed route arrow |
