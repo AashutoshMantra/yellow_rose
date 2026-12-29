@@ -65,6 +65,7 @@ dependencies:
   syncfusion_flutter_datepicker: ^28.2.5
   top_snackbar_flutter: ^3.2.0
   upgrader: ^12.1.0
+  url_launcher: ^6.3.2
   uuid: ^4.5.1
   yaml: ^3.1.3
 

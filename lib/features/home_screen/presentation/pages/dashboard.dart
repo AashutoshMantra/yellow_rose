@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:yellow_rose/core/common_widgets/base_appbar.dart';
@@ -5,6 +8,7 @@ import 'package:yellow_rose/core/common_widgets/button.dart';
 import 'package:yellow_rose/core/common_widgets/image_icon_button.dart';
 import 'package:yellow_rose/core/constants/supported_service.dart';
 import 'package:yellow_rose/core/theme/text_styles.dart';
+import 'package:yellow_rose/core/utils/WidgetUtils.dart';
 import 'package:yellow_rose/core/utils/size_config.dart';
 import 'package:yellow_rose/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:yellow_rose/features/flight/data/models/airports.dart';
@@ -12,6 +16,7 @@ import 'package:yellow_rose/features/flight/domain/entities/flight_recent_search
 import 'package:yellow_rose/features/flight/domain/entities/name_code.dart';
 import 'package:yellow_rose/features/flight/domain/entities/source_date_pair.dart';
 import 'package:yellow_rose/features/flight/presentation/pages/flight_search_screen.dart';
+import 'package:yellow_rose/features/home_screen/presentation/cubit/app_update/app_update_cubit.dart';
 import 'package:yellow_rose/features/home_screen/presentation/cubit/home_screen_cubit.dart';
 import 'package:yellow_rose/features/home_screen/presentation/pages/order_list_screen.dart';
 import 'package:yellow_rose/features/home_screen/presentation/pages/home_screen.dart';
@@ -33,14 +38,32 @@ class Dashboard extends StatefulWidget {
 }
 
 class _DashboardState extends State<Dashboard> {
+  StreamSubscription<AppUpdateState>? _appUpdateSubscription;
+
   @override
   void initState() {
     context.read<HomeScreenCubit>().loadRecentSearch();
     super.initState();
+    final appUpdateCubit = context.read<AppUpdateCubit>();
+    _appUpdateSubscription = appUpdateCubit.stream.listen(_onAppUpdateChange);
+    _onAppUpdateChange(appUpdateCubit.state);
+  }
+
+  void _onAppUpdateChange(AppUpdateState appUpdateState) async {
+    if (appUpdateState is! AppUpdateAvailable) return;
+    final appUpdateCubit = context.read<AppUpdateCubit>();
+    final shouldShowPrompt = await appUpdateCubit.shouldShowUpdatePrompt();
+    log("Should show update prompt $shouldShowPrompt");
+    if (!shouldShowPrompt || !mounted) return;
+    appUpdateCubit.setLastPromptInfo();
+    WidgetUtil.showUpdateBottomSheet(context,
+        shouldForceUpdate: appUpdateState.forceUpdate,
+        description: appUpdateState.description);
   }
 
   @override
   void dispose() {
+    _appUpdateSubscription?.cancel();
     super.dispose();
     controller.dispose();
   }

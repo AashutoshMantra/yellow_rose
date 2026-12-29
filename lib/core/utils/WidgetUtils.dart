@@ -66,6 +66,7 @@ class WidgetUtil {
       context: context,
       isScrollControlled: true,
       isDismissible: !shouldForceUpdate,
+      enableDrag: !shouldForceUpdate,
       clipBehavior: Clip.antiAliasWithSaveLayer,
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(10.0))),
