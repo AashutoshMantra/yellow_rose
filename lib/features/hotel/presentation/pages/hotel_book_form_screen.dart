@@ -121,7 +121,7 @@ class HotelBookFormScreen extends StatelessWidget {
                       if (state is HotelBookLoaded) {
                         var billingEntities =
                             (context.read<AuthCubit>().state as Authenticated)
-                                .billingEntities;
+                                .bookableBillingEntities;
 
                         final tripBillingEntity =
                             TripValidationHelper.getTripBillingEntity(

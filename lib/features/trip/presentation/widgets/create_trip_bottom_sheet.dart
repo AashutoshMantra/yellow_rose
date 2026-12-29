@@ -113,7 +113,7 @@ class _CreateTripBottomSheetState extends State<CreateTripBottomSheet> {
   List<BillingEntity> get _billingEntities {
     final authState = context.read<AuthCubit>().state;
     if (authState is Authenticated) {
-      return authState.billingEntities;
+      return authState.bookableBillingEntities;
     }
     return [];
   }

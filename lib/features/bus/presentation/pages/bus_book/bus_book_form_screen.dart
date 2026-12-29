@@ -114,7 +114,7 @@ class BusBookFormScreen extends StatelessWidget {
                     if (state is BusBookLoaded) {
                       var billingEntities =
                           (context.read<AuthCubit>().state as Authenticated)
-                              .billingEntities;
+                              .bookableBillingEntities;
                       final tripBillingEntity =
                           TripValidationHelper.getTripBillingEntity(
                               context.read<TripCubit>().selectedTrip,

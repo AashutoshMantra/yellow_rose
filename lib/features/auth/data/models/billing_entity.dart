@@ -20,6 +20,7 @@ class BillingEntity {
   String? gstAccountCode;
   String? gstName;
   bool? isEnabled;
+  String? type;
   BillingEntity({
     this.createdDate,
     this.lastModifiedDate,
@@ -40,6 +41,7 @@ class BillingEntity {
     this.gstAccountCode,
     this.gstName,
     this.isEnabled,
+    this.type,
   });
 
   BillingEntity copyWith({
@@ -62,6 +64,7 @@ class BillingEntity {
     String? gstAccountCode,
     String? gstName,
     bool? isEnabled,
+    String? type,
   }) {
     return BillingEntity(
       createdDate: createdDate ?? this.createdDate,
@@ -83,6 +86,7 @@ class BillingEntity {
       gstAccountCode: gstAccountCode ?? this.gstAccountCode,
       gstName: gstName ?? this.gstName,
       isEnabled: isEnabled ?? this.isEnabled,
+      type: type ?? this.type,
     );
   }
 
@@ -146,6 +150,9 @@ class BillingEntity {
     if (isEnabled != null) {
       result.addAll({'isEnabled': isEnabled});
     }
+    if (type != null) {
+      result.addAll({'type': type});
+    }
 
     return result;
   }
@@ -171,6 +178,7 @@ class BillingEntity {
       gstAccountCode: map['gstAccountCode'],
       gstName: map['gstName'],
       isEnabled: map['isEnabled'],
+      type: map['type'],
     );
   }
 
@@ -181,7 +189,7 @@ class BillingEntity {
 
   @override
   String toString() {
-    return 'BillingEntity(createdDate: $createdDate, lastModifiedDate: $lastModifiedDate, createdBy: $createdBy, lastModifiedBy: $lastModifiedBy, entityId: $entityId, entityRefId: $entityRefId, accountCode: $accountCode, state: $state, city: $city, postalCode: $postalCode, address: $address, phone: $phone, email: $email, gstType: $gstType, entityGST: $entityGST, entityName: $entityName, gstAccountCode: $gstAccountCode, gstName: $gstName, isEnabled: $isEnabled)';
+    return 'BillingEntity(createdDate: $createdDate, lastModifiedDate: $lastModifiedDate, createdBy: $createdBy, lastModifiedBy: $lastModifiedBy, entityId: $entityId, entityRefId: $entityRefId, accountCode: $accountCode, state: $state, city: $city, postalCode: $postalCode, address: $address, phone: $phone, email: $email, gstType: $gstType, entityGST: $entityGST, entityName: $entityName, gstAccountCode: $gstAccountCode, gstName: $gstName, isEnabled: $isEnabled, type: $type)';
   }
 
   @override
@@ -207,7 +215,8 @@ class BillingEntity {
         other.entityName == entityName &&
         other.gstAccountCode == gstAccountCode &&
         other.gstName == gstName &&
-        other.isEnabled == isEnabled;
+        other.isEnabled == isEnabled &&
+        other.type == type;
   }
 
   @override
@@ -230,6 +239,7 @@ class BillingEntity {
         entityName.hashCode ^
         gstAccountCode.hashCode ^
         gstName.hashCode ^
-        isEnabled.hashCode;
+        isEnabled.hashCode ^
+        type.hashCode;
   }
 }

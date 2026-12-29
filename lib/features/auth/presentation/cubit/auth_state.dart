@@ -27,6 +27,15 @@ class Authenticated extends AuthState {
     this.isPersonalMode = false,
   });
 
+  bool get isPersonalBooking =>
+      userDetails.personalBookingOnly || isPersonalMode;
+
+  List<BillingEntity> get bookableBillingEntities => billingEntities
+      .where((entity) =>
+          entity.isEnabled == true &&
+          (entity.type == 'P') == isPersonalBooking)
+      .toList();
+
   Authenticated copyWith({
     List<UserBookingProfile>? corporateProfiles,
     bool? isPersonalMode,

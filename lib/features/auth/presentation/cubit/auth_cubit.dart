@@ -46,9 +46,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   bool get isPersonalMode {
     final currentState = state;
-    return currentState is Authenticated &&
-        (currentState.userDetails.personalBookingOnly ||
-            currentState.isPersonalMode);
+    return currentState is Authenticated && currentState.isPersonalBooking;
   }
 
   String get userBookingContext => isPersonalMode ? 'P' : 'C';

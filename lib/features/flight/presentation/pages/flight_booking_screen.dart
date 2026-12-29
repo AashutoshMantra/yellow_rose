@@ -102,7 +102,7 @@ class FlightBookingScreen extends StatelessWidget {
             if (state is FlightBookingLoaded) {
               var billingEntities =
                   (context.read<AuthCubit>().state as Authenticated)
-                      .billingEntities;
+                      .bookableBillingEntities;
 
               final tripBillingEntity =
                   TripValidationHelper.getTripBillingEntity(
